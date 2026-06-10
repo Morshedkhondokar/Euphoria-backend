@@ -3,6 +3,8 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import cookieParser from "cookie-parser";
 import AuthRouter from "./routes/auth.routes.js";
+import ProductRouter from "./routes/product.routes.js";
+import CategoryRouter from "./routes/category.routes.js";
 
 
 dotenv.config();
@@ -15,6 +17,8 @@ app.use(cookieParser());
 
 // Routes
 app.use('/api', AuthRouter);
+app.use('/api/product', ProductRouter)
+app.use('/api/categories', CategoryRouter)
 
 
 // connect to database and start server
